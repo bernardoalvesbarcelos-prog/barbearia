@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barbearia Estilo Fino</title>
+<style>
+body{font-family:Arial;background:#111;color:#fff;margin:0;padding:0;text-align:center}
+header{padding:40px 20px;background:#000}
+header h1{color:#d4af37;font-size:32px;margin:0}
+header p{color:#ccc}
+.card{background:#222;margin:15px;padding:20px;border-radius:12px;text-align:left;max-width:400px;margin-left:auto;margin-right:auto}
+.card h3{margin:0;color:#d4af37}
+.card p{color:#ccc}
+button{background:#d4af37;border:none;padding:12px 20px;border-radius:8px;font-weight:bold;width:100%;cursor:pointer}
+input,select{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:none;box-sizing:border-box}
+.box{background:#1a1a1a;padding:20px;max-width:400px;margin:20px auto;border-radius:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>✂️ BARBEARIA ESTILO FINO</h1>
+<p>Estilo, tradição e atitude no seu corte</p>
+<p>📍 João Monlevade - MG | ⏰ Seg a Sáb 9h às 19h</p>
+</header>
+
+<h2>Nossos Serviços</h2>
+<div class="card"><h3>Corte Degradê - R$ 40</h3><p>40 min - Social, navalhado, disfarçado</p><button onclick="escolher('Corte Degradê')">Agendar</button></div>
+<div class="card"><h3>Barba - R$ 25</h3><p>30 min - Com toalha quente e navalha</p><button onclick="escolher('Barba')">Agendar</button></div>
+<div class="card"><h3>Corte + Barba - R$ 60</h3><p>1h - Combo completo</p><button onclick="escolher('Corte + Barba')">Agendar</button></div>
+
+<div class="box">
+<h2>Agendar Horário</h2>
+<input id="nome" placeholder="Seu nome">
+<input id="telefone" placeholder="Seu WhatsApp">
+<select id="servico">
+<option>Corte Degradê</option>
+<option>Barba</option>
+<option>Corte + Barba</option>
+</select>
+<input id="data" type="date">
+<input id="hora" type="time">
+<button onclick="agendar()">CONFIRMAR AGENDAMENTO</button>
+<p id="msg"></p>
+</div>
+
+<script>
+function escolher(s){ document.getElementById('servico').value=s; window.scrollTo(0,1000); }
+async function agendar(){
+  const nome=document.getElementById('nome').value;
+  const telefone=document.getElementById('telefone').value;
+  const servico=document.getElementById('servico').value;
+  const data=document.getElementById('data').value;
+  const hora=document.getElementById('hora').value;
+  if(!nome||!telefone||!data||!hora){ document.getElementById('msg').innerText='Preencha tudo!'; return; }
+  // QUANDO O SUPABASE ESTIVER PRONTO, VAMOS LIGAR AQUI
+  document.getElementById('msg').innerText='✅ Agendamento salvo! '+nome+' - '+servico+' dia '+data+' às '+hora+'. Te esperamos!';
+  // Abre WhatsApp da barbearia também
+  const texto = `Olá! Quero agendar: ${servico} dia ${data} às ${hora}. Nome: ${nome}`;
+  window.open('https://wa.me/5531999999999?text='+encodeURIComponent(texto));
+}
+</script>
+</body>
+</html>
